@@ -31,6 +31,20 @@ EVAL_SPLITS = {"phase1_eval", "phase2_eval"}
 
 OUT_DIR = Path(__file__).parent / "output"
 
+def demo_normalizer():
+    print("Demo: Type B normalization")
+    
+    samples = [
+        "جُمْهُورِيَّةُ مِصْرَ الْعَرَبِيَّة",      # heavy diacritics
+        "أحمد إبراهيم آدم علىّ",                   # alef + ya variants
+        "The   United    States",                 # extra spaces
+    ]
+    
+    for s in samples:
+        print(f"  Input : {s}")
+        print(f"  Output: {normalize_text(s)}")
+        print("="*30)
+
 def download_and_filter():
     """
     Download raw HF splits, apply hard cap to train splits, write *_filtered.parquet.
@@ -85,6 +99,9 @@ def clean_phase(phase, input_path, output_path):
     
            
 def main():
+    
+    demo_normalizer()
+    
     download_and_filter()
     
     for name in TRAIN_SPLITS:
@@ -102,3 +119,4 @@ def main():
     
 if __name__ == "__main__":
     main()
+    
