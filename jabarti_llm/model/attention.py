@@ -31,11 +31,11 @@ class MultiHeadAttention(nn.Module):
         
         self.W_o = nn.Linear(config.d_model, config.d_model)
         
-        self.mask = torch.tril(
+        mask = torch.tril(
             torch.ones(config.max_seq_len, config.max_seq_len, dtype=torch.bool)
         )
-        
-        self.register_buffer("mask", self.mask, persistent=False)
+                
+        self.register_buffer("mask", mask, persistent=False)
 
 
     def forward(self, x, kv_cache=None, use_cache=False):
